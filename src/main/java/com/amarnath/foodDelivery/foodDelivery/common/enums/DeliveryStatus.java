@@ -1,4 +1,9 @@
 package com.amarnath.foodDelivery.foodDelivery.common.enums;
 
-public class DeliveryStatus {
+public enum DeliveryStatus {
+    UNASSIGNED,
+    ASSIGNED,
+    PICKED_UP,
+    DELIVERED,
+    FAILED
 }

@@ -1,4 +1,8 @@
 package com.amarnath.foodDelivery.foodDelivery.common.enums;
 
-public class PaymentStatus {
+public enum PaymentStatus {
+    PENDING,
+    SUCCESS,
+    FAILED,
+    REFUNDED
 }

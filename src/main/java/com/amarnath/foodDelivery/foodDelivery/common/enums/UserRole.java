@@ -1,4 +1,8 @@
 package com.amarnath.foodDelivery.foodDelivery.common.enums;
 
-public class UserRole {
+public enum UserRole {
+    CUSTOMER,
+    RESTAURANT_OWNER,
+    DELIVERY_AGENT,
+    ADMIN
 }
