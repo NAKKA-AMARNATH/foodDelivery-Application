@@ -1,53 +1,84 @@
 package com.amarnath.foodDelivery.foodDelivery.entity;
 
+import com.amarnath.foodDelivery.foodDelivery.common.enums.UserRole;
 import jakarta.persistence.*;
 import lombok.*;
-import lombok.experimental.FieldDefaults;
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.core.userdetails.UserDetails;
 
-import javax.management.relation.Role;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 
-@Getter
-@Setter
 @Entity
-@Builder
 @Table(name = "users")
-@AllArgsConstructor
+@Getter @Setter
 @NoArgsConstructor
-@FieldDefaults(level = AccessLevel.PRIVATE)
-public class User extends BaseEntity {
+@AllArgsConstructor
+@Builder
+public class User extends BaseEntity implements UserDetails {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    Long id;
+    private Long id;
 
     @Column(name = "full_name", nullable = false)
-    String fullName;
+    private String fullName;
 
     @Column(name = "email", nullable = false, unique = true)
-    String email;
+    private String email;
 
     @Column(name = "password", nullable = false)
-    String password;
+    private String password;
 
     @Column(name = "phone", nullable = false, unique = true)
-    String phone;
+    private String phone;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "role", nullable = false)
-    Role role;
+    private UserRole role;
 
-    @Column(name = "is_active", nullable = false)
-    Boolean isActive = true;
-
-    @OneToMany(
-            mappedBy = "user",
-            cascade = CascadeType.ALL,
-            fetch = FetchType.LAZY
-    )
+    @Column(name = "is_active")
     @Builder.Default
-    List<Address> addresses = new ArrayList<>();
+    private Boolean isActive = true;
 
+    @OneToMany(mappedBy = "user",
+            cascade = CascadeType.ALL,
+            fetch = FetchType.LAZY)
+    @Builder.Default
+    private List<Address> addresses = new ArrayList<>();
+
+    // ─── UserDetails contract ──────────────────────────────────────
+
+    @Override
+    public Collection<? extends GrantedAuthority> getAuthorities() {
+        return List.of(new SimpleGrantedAuthority(
+                "ROLE_" + role.name()));
+    }
+
+    @Override
+    public String getUsername() {
+        return email;
+    }
+
+    @Override
+    public boolean isAccountNonExpired() {
+        return true;
+    }
+
+    @Override
+    public boolean isAccountNonLocked() {
+        return true;
+    }
+
+    @Override
+    public boolean isCredentialsNonExpired() {
+        return true;
+    }
+
+    @Override
+    public boolean isEnabled() {
+        return isActive;
+    }
 }
-
